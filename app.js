@@ -2,7 +2,7 @@
   "use strict";
   var IG_DIRECT = "https://ig.me/m/espacosantafelicita";
   // WhatsApp do espaço: só dígitos, com 55 + DDD (ex.: "5534999999999"). Vazio = botão escondido.
-  var WHATSAPP = "";
+  var WHATSAPP = "5534999094408";
   var TZ = "America/Sao_Paulo";
 
   /* ---------- Aberto agora ---------- */
