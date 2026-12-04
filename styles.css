@@ -373,3 +373,22 @@ html.carregando{overflow:hidden}
 .btn--zap{flex:1 1 100%;background:#1F7A4D;border-color:#1F7A4D;color:#fff;font-size:16px;min-height:54px}
 .btn--zap:hover{background:#155C39;border-color:#155C39}
 .btn--zap[hidden]{display:none}
+
+/* mobile: nome → arco → destaques compactos → texto → botões */
+@media (max-width:600px){
+  .hero__in{display:flex;flex-direction:column;gap:0;padding-top:32px}
+  .hero__texto{display:contents}
+  .hero__sobre{order:1;margin-bottom:20px}
+  .hero__titulo{order:2;margin-bottom:36px}
+  .hero__arte{order:3;margin:0 auto 22px;max-width:300px;align-self:center}
+  .hero__fatos{order:4;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 28px;padding:14px 0 0;text-align:center;font-size:11px;line-height:1.3}
+  .hero__fatos li{display:block}
+  .hero__fatos li+li{border-left:1px solid rgba(227,192,132,.22);padding-left:6px}
+  .hero__fatos strong{display:block;font-size:18px;margin:0 0 3px}
+  .hero__fatos .estrelas{display:block;font-size:9px;letter-spacing:1px;margin-top:3px}
+  .hero__lead{order:5;margin-bottom:24px}
+  .hero .acoes{order:6}
+}
+
+/* nada de rolagem lateral causada por animações de entrada */
+body{overflow-x:clip}
