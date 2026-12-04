@@ -1,7 +1,6 @@
 (function () {
   "use strict";
-  var IG_DIRECT = "https://ig.me/m/espacosantafelicita";
-  // WhatsApp do espaço: só dígitos, com 55 + DDD (ex.: "5534999999999"). Vazio = botão escondido.
+  // WhatsApp do espaço: só dígitos, com 55 + DDD.
   var WHATSAPP = "5534999094408";
   var TZ = "America/Sao_Paulo";
 
@@ -32,9 +31,6 @@
   var nome = document.getElementById("nome");
   var data = document.getElementById("data");
   var conv = document.getElementById("convidados");
-  var status = document.getElementById("status");
-  var manual = document.getElementById("manual");
-  var msgManual = document.getElementById("msg-manual");
   var convite = document.getElementById("convite");
   var c = {
     tipo: document.getElementById("c-tipo"),
@@ -117,56 +113,17 @@
     if (!okConv) primeiro = primeiro || conv;
     if (primeiro) {
       primeiro.focus();
-      status.textContent = "Confira os campos destacados.";
-      status.classList.add("is-erro");
       return false;
     }
     return true;
   }
 
-  function copia(texto) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(texto).then(function () { return true; }, function () { return false; });
-    }
-    try {
-      var ta = document.createElement("textarea");
-      ta.value = texto; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      var ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      return Promise.resolve(ok);
-    } catch (e) { return Promise.resolve(false); }
-  }
-
-  function executa(abrirDirect) {
-    status.classList.remove("is-erro");
-    manual.hidden = true;
+  function abreWhatsApp() {
     if (!valida()) return;
-    var texto = mensagem();
-    msgManual.value = texto;
-    // abre a aba já no clique, para não ser bloqueada como pop-up
-    // sem "noopener" nos recursos: com ele o navegador sempre devolve null e o aviso de bloqueio aparecia à toa
-    var aba = abrirDirect ? window.open(IG_DIRECT, "_blank") : null;
+    var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensagem());
+    var aba = window.open(url, "_blank");
     if (aba) { try { aba.opener = null; } catch (e) {} }
-    copia(texto).then(function (ok) {
-      if (ok) {
-        status.textContent = abrirDirect
-          ? "Mensagem copiada. No Direct do Instagram, é só colar e enviar."
-          : "Mensagem copiada. Cole no Direct do @espacosantafelicita.";
-      } else {
-        status.textContent = abrirDirect ? "O Direct foi aberto, mas a cópia automática falhou." : "A cópia automática falhou.";
-        status.classList.add("is-erro");
-        manual.hidden = false;
-        msgManual.focus(); msgManual.select();
-      }
-      if (abrirDirect && !aba) {
-        status.innerHTML = "";
-        status.append((ok ? "Mensagem copiada. " : "") + "Seu navegador bloqueou a nova aba: ");
-        var a = document.createElement("a");
-        a.href = IG_DIRECT; a.target = "_blank"; a.rel = "noopener"; a.textContent = "abrir o Direct";
-        status.append(a, ".");
-      }
-    });
+    else { window.location.href = url; }
   }
 
   form.addEventListener("input", function (e) {
@@ -177,25 +134,8 @@
       if (alvo === conv && (!conv.value || numConv() !== null)) mostraErro("erro-conv", conv, false);
     }
     if (alvo.name === "tipo") mostraErro("erro-tipo", null, false);
-    status.textContent = ""; status.classList.remove("is-erro");
     render();
   });
-  form.addEventListener("submit", function (e) { e.preventDefault(); executa(true); });
-
-  var btnZap = document.getElementById("whatsapp");
-  if (btnZap && /^\d{12,13}$/.test(WHATSAPP)) {
-    btnZap.hidden = false;
-    btnZap.addEventListener("click", function () {
-      status.textContent = ""; status.classList.remove("is-erro");
-      manual.hidden = true;
-      if (!valida()) return;
-      var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensagem());
-      var aba = window.open(url, "_blank");
-      if (aba) { try { aba.opener = null; } catch (e) {} }
-      else { window.location.href = url; }
-      status.textContent = "Abrindo o WhatsApp com a sua mensagem pronta. É só tocar em enviar.";
-    });
-  }
-  document.getElementById("so-copiar").addEventListener("click", function () { executa(false); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); abreWhatsApp(); });
   render();
 })();
