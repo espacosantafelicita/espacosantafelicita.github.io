@@ -101,7 +101,7 @@ em{font-style:italic}
 .arco img{width:100%;height:100%;object-fit:cover;object-position:38% 50%}
 .hero__brasao{position:absolute;top:8%;right:-46px;width:150px;height:150px;display:grid;place-items:center}
 .hero__brasao::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--noite);border:1px solid rgba(227,192,132,.45);box-shadow:0 14px 36px rgba(0,0,0,.4)}
-.hero__brasao svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--ouro);font:700 12.5px var(--sans);letter-spacing:3.2px}
+.hero__brasao svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--ouro);font:700 13px var(--sans);letter-spacing:2px}
 .hero__brasao img{width:88px;height:88px;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .selo{position:absolute;left:-40px;bottom:56px;display:flex;align-items:center;gap:14px;background:rgba(20,18,47,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:16px 20px;border:1px solid rgba(227,192,132,.4);text-decoration:none;color:var(--papel)}
 .selo__nota{font:600 42px/1 var(--serif);color:var(--ouro)}
@@ -115,7 +115,7 @@ em{font-style:italic}
   .hero__arte{justify-self:center;max-width:380px;margin-top:8px}
   .hero__brasao{right:-24px;width:120px;height:120px}
   .hero__brasao img{width:70px;height:70px}
-  .hero__brasao svg{font-size:15px}
+
   .selo{left:-16px}
 }
 @media (max-width:600px){
@@ -402,3 +402,6 @@ body{overflow-x:clip}
 .pilares li:first-child{--pt:0px;padding-bottom:clamp(40px, 6vh, 64px)}
 .pilar::before,.pilar:first-child::before{top:calc(var(--pt) + var(--meio) - 6px)}
 @media (max-width:480px){.pilares li{--meio:20px}}
+/* brasão: logo e texto acima do disco azul */
+.hero__brasao svg{z-index:1}
+.hero__brasao img{position:relative;z-index:2}
