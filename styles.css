@@ -392,3 +392,13 @@ html.carregando{overflow:hidden}
 
 /* nada de rolagem lateral causada por animações de entrada */
 body{overflow-x:clip}
+
+/* indicador dos pilares: ícone dourado em medalhão */
+.pilares__n{display:grid!important;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--latao);color:var(--latao-esc);background:radial-gradient(circle at 30% 25%, #FFFBF4, var(--papel) 70%);font:inherit!important;box-shadow:0 0 0 4px var(--papel), 0 0 0 5px rgba(201,164,106,.35)}
+.pilares__n svg{width:24px;height:24px}
+.pilar.visto .pilares__n{color:var(--vinho)}
+@media (max-width:480px){.pilares__n{width:40px;height:40px;box-shadow:0 0 0 3px var(--papel), 0 0 0 4px rgba(201,164,106,.35)}.pilares__n svg{width:20px;height:20px}}
+.pilares li{--pt:clamp(40px, 6vh, 64px);--meio:26px;padding-top:var(--pt);padding-bottom:var(--pt)}
+.pilares li:first-child{--pt:0px;padding-bottom:clamp(40px, 6vh, 64px)}
+.pilar::before,.pilar:first-child::before{top:calc(var(--pt) + var(--meio) - 6px)}
+@media (max-width:480px){.pilares li{--meio:20px}}
